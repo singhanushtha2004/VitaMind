@@ -10,7 +10,7 @@ The main objective of VitaMind is to make preliminary health information more ac
 
 ---
 
-## 🚀 Project Overview
+##  Project Overview
 
 VitaMind uses machine-learning algorithms to analyze user-selected symptoms and predict the most likely disease.
 
@@ -25,7 +25,7 @@ The application provides a simple interface where users can:
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### 1. User Authentication
 - User registration and login.
@@ -59,7 +59,7 @@ The application provides a simple interface where users can:
 
 ---
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -77,7 +77,7 @@ The application provides a simple interface where users can:
 
 ---
 
-## 🤖 Machine Learning Algorithms
+##  Machine Learning Algorithms
 
 The project explores the following machine-learning algorithms:
 
@@ -93,7 +93,7 @@ The trained model is saved using Joblib and integrated into the Django applicati
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 VitaMind/
@@ -141,7 +141,7 @@ VitaMind/
 
 ---
 
-## ⚙️ Installation and Setup
+##  Installation and Setup
 
 Follow these steps to run VitaMind locally.
 
@@ -199,7 +199,7 @@ http://127.0.0.1:8000/
 
 ---
 
-## 📊 Machine Learning Workflow
+##  Machine Learning Workflow
 
 1. Collect and load the symptom dataset.
 2. Preprocess the dataset.
@@ -214,7 +214,7 @@ http://127.0.0.1:8000/
 
 ---
 
-## 🎯 Project Objectives
+##  Project Objectives
 
 - To develop an AI-powered healthcare prediction platform.
 - To apply machine learning in preliminary disease prediction.
@@ -224,7 +224,7 @@ http://127.0.0.1:8000/
 
 ---
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 - Integration with a medical chatbot.
 - Multilingual support.
@@ -236,7 +236,7 @@ http://127.0.0.1:8000/
 
 ---
 
-## 👩‍💻 Developed By
+##  Developed By
 
 **Anushtha Singh**
 
@@ -246,20 +246,5 @@ Institute of Engineering, IPS Academy, Indore
 
 **Project Name:** VitaMind
 
-**Project Type:** Final Year Major Project
-
 ---
 
-## ❤️ Acknowledgement
-
-We would like to express our gratitude to our faculty members and mentors for their guidance and support throughout the development of this project.
-
----
-
-## ⚠️ Disclaimer
-
-VitaMind is an educational and informational project. Its machine-learning predictions are not medical diagnoses and should not replace professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional for medical concerns.
-
----
-
-⭐ If you find this project interesting, consider giving this repository a star!
