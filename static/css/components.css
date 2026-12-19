@@ -1,0 +1,25 @@
+.btn-primary-custom{
+    background:var(--accent);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:14px;
+    transition:.3s;
+    font-weight:600;
+}
+.btn-primary-custom:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+}
+.card-custom{
+    border:none;
+    border-radius:20px;
+    box-shadow:var(--shadow-sm);
+    transition:.35s;
+    padding:32px;
+    background:white;
+}
+.card-custom:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow-lg);
+}

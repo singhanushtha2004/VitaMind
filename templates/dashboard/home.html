@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+VitaMind | AI Healthcare Platform
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+                    AI Powered Healthcare
+                </span>
+
+                <h1 class="hero-title">
+                    Predict Diseases
+                    <br>
+                    Before They Become Serious
+                </h1>
+
+                <p class="hero-text">
+                    VitaMind combines Machine Learning,
+                    intelligent analytics and healthcare
+                    recommendations to assist users in
+                    identifying possible diseases from symptoms.
+                </p>
+
+                <a href="/predict/"
+                   class="btn hero-btn">
+
+                    Start Prediction
+
+                </a>
+
+            </div>
+            <div class="col-lg-6 text-center">
+                <img
+                    src="{% static 'images/doctor.png' %}"
+                    class="img-fluid hero-image"
+                >
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

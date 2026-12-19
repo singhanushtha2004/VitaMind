@@ -1,0 +1,278 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VitaMind Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">V</div>
+            <span>VitaMind</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/predict/" class="nav-item">
+                <span>✚</span>
+                AI Prediction
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>▣</span>
+                Reports
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◉</span>
+                Analytics
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="health-tip">
+                <strong>Health Tip</strong>
+                <p>
+                    Stay hydrated and maintain a balanced lifestyle.
+                </p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-small">Welcome back</p>
+                <h1>Health Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">
+                    {% if user.is_authenticated %}
+                        {{ user.username|first|upper }}
+                    {% else %}
+                        G
+                    {% endif %}
+                </div>
+
+                <div class="profile-info">
+                    {% if user.is_authenticated %}
+                        <strong>{{ user.username }}</strong>
+                    {% else %}
+                        <strong>Guest User</strong>
+                    {% endif %}
+                    <span>VitaMind User</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Hero -->
+        <section class="dashboard-hero">
+
+            <div class="hero-content">
+
+                <span class="hero-badge">
+                    AI HEALTH ASSISTANT
+                </span>
+
+                <h2>
+                    Understand your health<br>
+                    with intelligent insights.
+                </h2>
+
+                <p>
+                    Analyze your symptoms using VitaMind's
+                    machine-learning based disease prediction system.
+                </p>
+
+                <a href="/predict/" class="hero-button">
+                    Start AI Prediction
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="medical-circle">
+                    +
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">◉</div>
+
+                <div>
+                    <p>Total Predictions</p>
+                    <h3>{{ total_predictions }}</h3>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">✚</div>
+
+                <div>
+                    <p>Diseases Analyzed</p>
+                    <h3>{{ total_diseases }}</h3>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+
+                <div>
+                    <p>Model Accuracy</p>
+                    <h3>{{ accuracy }}</h3>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">▣</div>
+
+                <div>
+                    <p>Saved Reports</p>
+                    <h3>{{ reports }}</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Recent Predictions -->
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+                    <p class="section-label">ACTIVITY</p>
+                    <h2>Recent Predictions</h2>
+                </div>
+
+                <a href="/predict/" class="view-all">
+                    New Prediction →
+                </a>
+
+            </div>
+
+
+            {% if predictions %}
+
+                <div class="prediction-list">
+
+                    {% for prediction in predictions %}
+
+                        <div class="prediction-row">
+
+                            <div class="prediction-icon">
+                                +
+                            </div>
+
+                            <div class="prediction-info">
+                                <strong>
+                                    {{ prediction.predicted_disease }}
+                                </strong>
+
+                                <span>
+                                    {{ prediction.prediction_date }}
+                                </span>
+                            </div>
+
+                            <div class="prediction-status">
+                                Completed
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        +
+                    </div>
+
+                    <h3>No predictions yet</h3>
+
+                    <p>
+                        Start your first AI health analysis to see
+                        your prediction history here.
+                    </p>
+
+                    <a href="/predict/" class="primary-button">
+                        Start Prediction
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+
+            <strong>Medical Disclaimer</strong>
+
+            <p>
+                VitaMind provides AI-generated health information for
+                educational purposes only. It is not a substitute for
+                professional medical diagnosis or treatment.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

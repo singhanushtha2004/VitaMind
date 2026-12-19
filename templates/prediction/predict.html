@@ -1,0 +1,237 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Disease Prediction | VitaMind</title>
+
+    <link rel="stylesheet" href="{% static 'css/prediction.css' %}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+<div class="prediction-page">
+
+    <header class="prediction-header">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">V</span>
+            <span>VitaMind</span>
+        </a>
+
+        <a href="/" class="back-link">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <main class="prediction-container">
+
+        <div class="page-heading">
+
+            <span class="eyebrow">
+                VITAMIND AI
+            </span>
+
+            <h1>
+                AI Disease Prediction
+            </h1>
+
+            <p>
+                Select the symptoms you are currently experiencing.
+                Our machine-learning model will analyze the pattern
+                and provide a possible prediction.
+            </p>
+
+        </div>
+
+
+        {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <section class="symptom-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="step-number">01</span>
+
+                        <h2>
+                            Select Your Symptoms
+                        </h2>
+
+                        <p>
+                            Choose all symptoms that apply to you.
+                        </p>
+                    </div>
+
+                    <div class="selected-counter">
+                        <span id="selectedCount">0</span>
+                        selected
+                    </div>
+
+                </div>
+
+
+                <div class="symptom-grid">
+
+                    {% for symptom in symptoms %}
+
+                        <label class="symptom-option">
+
+                            <input
+                                type="checkbox"
+                                name="symptoms"
+                                value="{{ symptom }}"
+                            >
+
+                            <span class="checkbox"></span>
+
+                            <span class="symptom-name">
+                                {{ symptom|cut:"_"|title }}
+                            </span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="form-footer">
+
+                    <div class="privacy-note">
+                        Your selected symptoms are used only
+                        for generating the prediction.
+                    </div>
+
+                    <button type="submit" class="predict-button">
+
+                        Analyze Symptoms
+
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+
+        <section class="info-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    AI
+                </div>
+
+                <div>
+                    <h3>Machine Learning</h3>
+
+                    <p>
+                        VitaMind analyzes symptom patterns using
+                        trained machine-learning models.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h3>Instant Analysis</h3>
+
+                    <p>
+                        Receive your prediction and confidence
+                        score immediately.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    !
+                </div>
+
+                <div>
+                    <h3>Medical Disclaimer</h3>
+
+                    <p>
+                        This system is for educational purposes
+                        and is not a medical diagnosis.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const checkboxes =
+    document.querySelectorAll(
+        'input[name="symptoms"]'
+    );
+
+const counter =
+    document.getElementById("selectedCount");
+
+
+checkboxes.forEach(function(checkbox) {
+
+    checkbox.addEventListener("change", function() {
+
+        const selected =
+            document.querySelectorAll(
+                'input[name="symptoms"]:checked'
+            ).length;
+
+        counter.textContent = selected;
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

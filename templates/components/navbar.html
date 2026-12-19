@@ -1,0 +1,75 @@
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="/">
+            <span class="logo-icon">V</span>
+            <span>VitaMind</span>
+        </a>
+
+        <!-- Mobile button -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/predict/">
+                        AI Prediction
+                    </a>
+                </li>
+
+                <li class="nav-item">
+    <a class="nav-link" href="{% url 'history' %}">
+        History
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'reports' %}">
+        Reports
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'analytics' %}">
+        Analytics
+    </a>
+</li>
+            </ul>
+
+            <!-- Right buttons -->
+            <div class="navbar-actions">
+
+                <a href="/accounts/login/" class="btn-signin">
+                    Sign In
+                </a>
+
+                <a href="/accounts/register/" class="btn-get-started">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>

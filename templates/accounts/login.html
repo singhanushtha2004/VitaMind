@@ -1,0 +1,251 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | VitaMind</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <!-- ================= LEFT BRAND PANEL ================= -->
+
+    <div class="auth-brand-panel">
+
+        <a href="{% url 'home' %}" class="auth-brand">
+
+            <div class="auth-logo">
+                V
+            </div>
+
+            <div class="auth-brand-text">
+                <h1>VitaMind</h1>
+                <span>AI-Powered Health Intelligence</span>
+            </div>
+
+        </a>
+
+
+        <div class="auth-brand-content">
+
+            <span class="auth-eyebrow">
+                WELCOME BACK
+            </span>
+
+            <h2>
+                Your health,
+                <span>smarter.</span>
+            </h2>
+
+            <p>
+                Sign in to continue using VitaMind's AI-powered
+                health prediction, personalized insights and
+                prediction history.
+            </p>
+
+        </div>
+
+
+        <div class="auth-brand-footer">
+
+            <span>AI-assisted health intelligence</span>
+
+            <span>•</span>
+
+            <span>Secure &amp; Private</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= RIGHT FORM PANEL ================= -->
+
+    <div class="auth-form-panel">
+
+
+        <!-- Mobile Logo -->
+
+        <a href="{% url 'home' %}" class="mobile-logo">
+
+            <div class="auth-logo">
+                V
+            </div>
+
+            <span>VitaMind</span>
+
+        </a>
+
+
+        <!-- Heading -->
+
+        <div class="auth-heading">
+
+            <span class="auth-eyebrow">
+                SIGN IN
+            </span>
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p>
+                Enter your credentials to access your VitaMind account.
+            </p>
+
+        </div>
+
+
+        <!-- Django Messages -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="auth-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- Error -->
+
+        {% if error %}
+
+            <div class="auth-error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- ================= LOGIN FORM ================= -->
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+
+            <!-- Username -->
+
+            <div class="form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Login Options -->
+
+            <div class="login-options">
+
+                <label class="remember-me">
+
+                    <input
+                        type="checkbox"
+                        name="remember"
+                    >
+
+                    <span>Remember me</span>
+
+                </label>
+
+
+               <a href="{% url 'password_reset' %}">
+                    Forgot password?
+                </a>
+                
+            </div>
+
+
+            <!-- Submit -->
+
+            <button
+                type="submit"
+                class="auth-submit"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <!-- Register Link -->
+
+        <div class="auth-switch">
+
+            <span>
+                Don't have an account?
+            </span>
+
+            <a href="{% url 'register' %}">
+                Create account
+            </a>
+
+        </div>
+
+
+        <!-- Disclaimer -->
+
+        <div class="auth-disclaimer">
+
+            VitaMind provides AI-generated health information
+            for educational purposes only and does not provide
+            medical diagnosis.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

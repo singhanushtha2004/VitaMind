@@ -1,0 +1,251 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result | VitaMind</title>
+
+    <link rel="stylesheet" href="{% static 'css/prediction.css' %}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="prediction-page">
+
+    <!-- Header -->
+    <header class="prediction-header">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">V</span>
+            <span>VitaMind</span>
+        </a>
+
+        <a href="/predict/" class="back-link">
+            ← New Prediction
+        </a>
+
+    </header>
+
+
+    <main class="prediction-container">
+
+        <!-- Result Heading -->
+        <div class="page-heading">
+
+            <span class="eyebrow">
+                VITAMIND AI ANALYSIS
+            </span>
+
+            <h1>
+                Your Prediction Result
+            </h1>
+
+            <p>
+                Our machine-learning system has analyzed the symptoms
+                you selected and generated the following result.
+            </p>
+
+        </div>
+
+
+        <!-- Main Result -->
+        <section class="result-card">
+
+            <div class="result-icon">
+                AI
+            </div>
+
+            <div class="result-content">
+
+                <span class="result-label">
+                    POSSIBLE CONDITION
+                </span>
+
+                <h2>
+                    {{ disease }}
+                </h2>
+
+                {% if confidence %}
+
+                <div class="confidence-section">
+
+                    <div class="confidence-header">
+                        <span>Model Confidence</span>
+                        <strong>{{ confidence }}%</strong>
+                    </div>
+
+                    <div class="confidence-bar">
+                        <div
+                            class="confidence-fill"
+                            style="width: {{ confidence }}%;"
+                        ></div>
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Symptoms Analyzed -->
+        <section class="details-card">
+
+            <div class="section-title">
+
+                <span class="step-number">
+                    01
+                </span>
+
+                <div>
+                    <h2>Symptoms Analyzed</h2>
+
+                    <p>
+                        Symptoms used by the AI model for this prediction.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="selected-symptoms">
+
+                {% for symptom in selected_symptoms %}
+
+                    <span class="symptom-tag">
+                        {{ symptom|cut:"_"|title }}
+                    </span>
+
+                {% empty %}
+
+                    <span class="symptom-tag">
+                        No symptoms recorded
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Disease Information -->
+        <section class="disease-info-card">
+
+            <div class="section-title">
+
+                <span class="step-number">
+                    02
+                </span>
+
+                <div>
+                    <h2>About {{ disease }}</h2>
+
+                    <p>
+                        General health information related to the prediction.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="disease-description">
+
+                {{ disease_info.description }}
+
+            </div>
+
+
+            <div class="info-columns">
+
+                <div class="info-column">
+
+                    <h3>Possible Causes</h3>
+
+                    <ul>
+
+                        {% for cause in disease_info.causes %}
+
+                            <li>{{ cause }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+
+                <div class="info-column">
+
+                    <h3>Recommended Precautions</h3>
+
+                    <ul>
+
+                        {% for precaution in disease_info.precautions %}
+
+                            <li>{{ precaution }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="lifestyle-box">
+
+                <strong>Lifestyle Advice</strong>
+
+                <p>
+                    {{ disease_info.lifestyle }}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Actions -->
+        <div class="result-actions">
+
+            <a href="/predict/" class="secondary-button">
+                ← Check Again
+            </a>
+
+            <button
+                onclick="window.print()"
+                class="primary-button"
+            >
+                Print / Save Result
+            </button>
+
+        </div>
+
+
+        <!-- Disclaimer -->
+        <section class="disclaimer-card">
+
+            <div class="disclaimer-icon">
+                !
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
